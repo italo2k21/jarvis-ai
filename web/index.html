@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>JARVIS AI</title>
+</head>
+
+<body>
+    <h1>Asistente IA</h1>
+    <div id="chat"></div>
+    <input id="texto" />
+    <button onclick="enviar()">Enviar</button>
+    <button onclick="voz()">Hablar</button>
+    <script>
+        async function enviar() {
+            const texto = document.getElementById("texto").value
+            const r = await fetch("http://IP_VM:5678/webhook/jarvis", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    message: texto
+                })
+            })
+            const data = await r.json()
+            mostrar(data.output)
+        }
+        function mostrar(t) {
+            document.getElementById("chat").innerHTML +=
+                "<div>" + t + "</div>"
+            hablar(t)
+        }
+        function hablar(texto) {
+            const speech = new SpeechSynthesisUtterance(texto)
+            speech.lang = "es-ES"
+            speechSynthesis.speak(speech)
+        }
+        function voz() {
+            const rec = new webkitSpeechRecognition()
+            rec.lang = "es-ES"
+            rec.onresult = function (e) {
+                const t = e.results[0][0].transcript
+                document.getElementById("texto").value = t
+                enviar()
+            }
+            rec.start()
+        }
+    </script>
+</body>
+
+</html>

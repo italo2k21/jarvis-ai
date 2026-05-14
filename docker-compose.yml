@@ -1,0 +1,30 @@
+version: "3.8"
+
+services:
+  
+  n8n:
+    image: n8nio/n8n
+    container_name: n8n_ai
+    ports:
+      - "5674:5678"
+    volumes:
+      - ../data/n8n:/home/node/.n8n
+    environment:
+      - N8N_CORS_ALLOW_ORIGIN=*
+    restart: always
+    networks:
+      - jarvis_net
+   
+  ollama:
+   image: ollama/ollama
+   container_name: ollama_ai
+   ports:
+     - "11437:11437"
+   volumes:
+     - ../data/ollama:/root/.ollama
+   restart: always
+   networks:
+     - jarvis_net
+
+networks:
+  jarvis_net:
